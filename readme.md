@@ -1,6 +1,6 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、108 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、109 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 | [ゲーム制作](#game_creation) | 14 | <https://nunu-3060.github.io/sphinx_docs_game_creation/> |
 | [技術者の仕事](#engineering_career) | 9 | <https://nunu-3060.github.io/sphinx_docs_engineering_career/> |
 | [暮らし](#life) | 9 | <https://nunu-3060.github.io/sphinx_docs_life/> |
-| [嗜好品](#food_and_drink) | 8 | <https://nunu-3060.github.io/sphinx_docs_food_and_drink/> |
+| [嗜好品](#food_and_drink) | 9 | <https://nunu-3060.github.io/sphinx_docs_food_and_drink/> |
 
 <a id="computer_science"></a>
 
@@ -212,3 +212,4 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 | ルイボスティー入門 | [projects/tea_rooibos_introduction](projects/tea_rooibos_introduction) |
 | 薩摩焼酎入門 | [projects/satsuma_shouchuu_introduction](projects/satsuma_shouchuu_introduction) |
 | ウイスキー入門 | [projects/whisky_introduction](projects/whisky_introduction) |
+| アイラウイスキー入門 | [projects/whisky_islay_introduction](projects/whisky_islay_introduction) |
