@@ -1,6 +1,6 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、109 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、112 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | [グラフィックス・アート](#graphics_and_art) | 14 | <https://nunu-3060.github.io/sphinx_docs_graphics_and_art/> |
 | [ゲーム制作](#game_creation) | 14 | <https://nunu-3060.github.io/sphinx_docs_game_creation/> |
 | [技術者の仕事](#engineering_career) | 9 | <https://nunu-3060.github.io/sphinx_docs_engineering_career/> |
-| [暮らし](#life) | 9 | <https://nunu-3060.github.io/sphinx_docs_life/> |
+| [暮らし](#life) | 12 | <https://nunu-3060.github.io/sphinx_docs_life/> |
 | [嗜好品](#food_and_drink) | 9 | <https://nunu-3060.github.io/sphinx_docs_food_and_drink/> |
 
 <a id="computer_science"></a>
@@ -182,7 +182,7 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 
 ## 暮らし
 
-健康・家事・お金・手続き・旅行
+健康・家事・お金・手続き・旅行・自転車
 
 | タイトル | フォルダー |
 | --- | --- |
@@ -193,6 +193,9 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 | 税金と社会保険のしくみ | [projects/tax_social_insurance_guide](projects/tax_social_insurance_guide) |
 | 引越し手続きガイド | [projects/moving](projects/moving) |
 | 旅行手引書 | [projects/travel](projects/travel) |
+| 自転車入門 | [projects/bicycle_introduction](projects/bicycle_introduction) |
+| 自転車旅行入門 | [projects/bicycle_travel_introduction](projects/bicycle_travel_introduction) |
+| ランドナー入門 | [projects/bicycle_randonneur_introduction](projects/bicycle_randonneur_introduction) |
 | 東京名所案内 | [projects/city_guide_tokyo](projects/city_guide_tokyo) |
 | 茨城名所案内 | [projects/city_guide_ibaraki](projects/city_guide_ibaraki) |
 
