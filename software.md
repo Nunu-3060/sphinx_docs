@@ -13,3 +13,4 @@ Godot
 ffmpeg
 Graphviz
 marp-cli
+markdown-it

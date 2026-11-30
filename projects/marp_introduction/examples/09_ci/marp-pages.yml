@@ -1,0 +1,48 @@
+# GitHub Actions のワークフローの例。
+# リポジトリの .github/workflows/ に置くと、main ブランチへのプッシュのたびに
+# slides/ の Markdown を HTML と PDF に変換し、GitHub Pages に公開する。
+name: Publish slides
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Convert slides to HTML
+        run: npx @marp-team/marp-cli@4.5.1 --no-stdin --input-dir slides --output dist
+
+      - name: Convert slides to PDF
+        run: npx @marp-team/marp-cli@4.5.1 --no-stdin --input-dir slides --output dist --pdf
+
+      # HTML は画像を相対パスで参照するので、画像も出力先にコピーする
+      - name: Copy images
+        run: cp -r slides/images dist/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
