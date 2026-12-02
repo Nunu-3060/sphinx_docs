@@ -3,6 +3,8 @@
 ## Install
 
 houdini apprentice
+Docker Desktop
+Unity
 
 ## Download
 

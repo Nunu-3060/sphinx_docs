@@ -1,0 +1,55 @@
+# hello-api の CI（GitHub Actions）の設定である。
+# 実際のリポジトリでは、リポジトリの直下の .github/workflows/ に置く。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.13.12"   # uv のバージョンを固定する
+          enable-cache: true   # uv のキャッシュを GitHub Actions のキャッシュに保存する
+
+      - name: Install Python
+        run: uv python install   # .python-version のバージョンを入れる
+
+      - name: Install the project
+        run: uv sync --locked    # uv.lock が古い場合は失敗させる
+
+      - name: Run tests
+        run: uv run pytest
+
+      - name: Run type checks
+        run: uv run mypy --strict src tests
+
+  docker:
+    name: docker build
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t hello-api .
+
+      - name: Run the image and call the API
+        run: |
+          docker run --detach --rm --name hello-api -p 8000:8000 hello-api
+          sleep 3
+          curl --fail http://127.0.0.1:8000/health
+          docker stop hello-api

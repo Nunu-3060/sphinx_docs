@@ -1,13 +1,13 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、116 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、117 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
 | [計算機科学](#computer_science) | 11 | <https://nunu-3060.github.io/sphinx_docs_computer_science/> |
 | [数学・シミュレーション](#mathematics) | 17 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
 | [プログラミング](#programming) | 13 | <https://nunu-3060.github.io/sphinx_docs_programming/> |
-| [ソフトウェア開発](#software_development) | 13 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
+| [ソフトウェア開発](#software_development) | 14 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
 | [AI](#artificial_intelligence) | 3 | <https://nunu-3060.github.io/sphinx_docs_artificial_intelligence/> |
 | [グラフィックス・アート](#graphics_and_art) | 14 | <https://nunu-3060.github.io/sphinx_docs_graphics_and_art/> |
 | [ゲーム制作](#game_creation) | 15 | <https://nunu-3060.github.io/sphinx_docs_game_creation/> |
@@ -97,6 +97,7 @@
 | ソフトウェアテスト入門 | [projects/software_test_introduction](projects/software_test_introduction) |
 | ソフトウェア品質保証入門 | [projects/software_quality_assurance_introduction](projects/software_quality_assurance_introduction) |
 | Git 入門 | [projects/git_introduction](projects/git_introduction) |
+| Python uv 入門 | [projects/python_introduction_uv](projects/python_introduction_uv) |
 | Jenkins & Jenkins Pipeline 入門 | [projects/jenkins_introduction](projects/jenkins_introduction) |
 | 代表的な Linux ディストリビューション | [projects/linux_distribution](projects/linux_distribution) |
 | Rocky Linux 入門 | [projects/rocky_linux_introduction](projects/rocky_linux_introduction) |
