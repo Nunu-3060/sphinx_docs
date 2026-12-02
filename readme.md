@@ -1,11 +1,11 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、115 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、116 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
 | [計算機科学](#computer_science) | 11 | <https://nunu-3060.github.io/sphinx_docs_computer_science/> |
-| [数学・シミュレーション](#mathematics) | 16 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
+| [数学・シミュレーション](#mathematics) | 17 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
 | [プログラミング](#programming) | 13 | <https://nunu-3060.github.io/sphinx_docs_programming/> |
 | [ソフトウェア開発](#software_development) | 13 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
 | [AI](#artificial_intelligence) | 3 | <https://nunu-3060.github.io/sphinx_docs_artificial_intelligence/> |
@@ -52,6 +52,7 @@
 | グラフ理論入門 | [projects/mathematics_graph_introduction](projects/mathematics_graph_introduction) |
 | 確率論・離散数学入門 | [projects/mathematics_probability_discrete_introduction](projects/mathematics_probability_discrete_introduction) |
 | Python による統計入門 | [projects/python_introduction_statistics](projects/python_introduction_statistics) |
+| 数値解析入門 | [projects/numerical_analysis_introduction](projects/numerical_analysis_introduction) |
 | フラクタル・カオス・力学系入門 | [projects/fractals_chaos_dynamical_systems_introduction](projects/fractals_chaos_dynamical_systems_introduction) |
 | セル・オートマトンの理論と歴史 | [projects/cellular_automata_theory_and_history](projects/cellular_automata_theory_and_history) |
 | Python によるライフゲームの実装 | [projects/python_simulation_lifegame](projects/python_simulation_lifegame) |
