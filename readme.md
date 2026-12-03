@@ -1,6 +1,6 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、117 件の文書がある。グループの分類は categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、117 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |

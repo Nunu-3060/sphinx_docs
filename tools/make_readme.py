@@ -1,6 +1,6 @@
 """各 Sphinx プロジェクトの conf.py から project を読み取り、readme.md にグループごとの一覧表を出力する。
 
-グループと所属する文書は ``categories.toml`` に書く。
+グループと所属する文書は ``tools/categories.toml`` に書く。
 グループの一覧表には、GitHub Pages の公開先 URL
 （categories.toml の pages_base_url から作る）を載せる。
 グループごとの表には、文書のタイトルと ``projects/<プロジェクト>`` のフォルダーを
@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 
 from sphinx_projects import (
+    ROOT_DIR,
     Categories,
     Category,
     conf_path_of,
@@ -51,7 +52,7 @@ def render_markdown(categories: Categories, base_dir: Path) -> str:
         "# Sphinx プロジェクト一覧",
         "",
         f"{len(categories.items)} グループ、{total} 件の文書がある。"
-        "グループの分類は categories.toml に、"
+        "グループの分類は tools/categories.toml に、"
         "公開用の出力先は sphinx_docs_<グループ>/docs にある。",
         "",
         "| グループ | 件数 | 公開先 URL |",
@@ -81,7 +82,7 @@ def render_markdown(categories: Categories, base_dir: Path) -> str:
 
 
 def main() -> None:
-    base_dir = Path.cwd()
+    base_dir = ROOT_DIR
     categories = load_categories(base_dir)
     readme_path = base_dir / README_NAME
     readme_path.write_text(

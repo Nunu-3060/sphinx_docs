@@ -1,7 +1,7 @@
 """各 Sphinx プロジェクトのビルド結果を、グループごとの GitHub Pages 公開用フォルダーにまとめる。
 
-グループと所属する文書は ``categories.toml`` に書く。
-カレントディレクトリの ``projects/*/build/html`` を、グループごとに
+グループと所属する文書は ``tools/categories.toml`` に書く。
+リポジトリ直下（tools の親フォルダー）の ``projects/*/build/html`` を、グループごとに
 ``<出力先>/sphinx_docs_<グループ>/docs/<プロジェクト>/`` にコピーし、
 次のファイルを各グループの docs の直下に作成する。
 
@@ -28,10 +28,10 @@ GitHub Pages は Windows と違ってファイル名の大文字・小文字を�
 
 使い方::
 
-    python run_build_html.py        # 先に全文書をビルドしておく
-    python make_pages_site.py       # categories.toml の output_root に出力する
-    python make_pages_site.py -o site
-    python make_pages_site.py --force   # 全文書をコピーし直し、全リンクを調べる
+    python tools/run_build_html.py        # 先に全文書をビルドしておく
+    python tools/make_pages_site.py       # categories.toml の output_root に出力する
+    python tools/make_pages_site.py -o site
+    python tools/make_pages_site.py --force   # 全文書をコピーし直し、全リンクを調べる
 """
 
 from __future__ import annotations
@@ -51,6 +51,7 @@ from sphinx_projects import (
     HTML_RELATIVE_DIR,
     INDEX_NAME,
     PAGES_DIR_NAME,
+    ROOT_DIR,
     Category,
     conf_path_of,
     get_projects_dir,
@@ -266,7 +267,7 @@ def check_links(output: Path, targets: list[str] | None = None) -> list[str]:
 
 
 def check_output(output: Path, base_dir: Path) -> None:
-    """出力先がカレントディレクトリや projects フォルダーと重ならないか調べる。
+    """出力先がリポジトリ直下（base_dir）や projects フォルダーと重ならないか調べる。
 
     出力先からはグループに無いファイル・フォルダーを削除するため、
     プロジェクトを含む場所は拒否する。
@@ -278,7 +279,7 @@ def check_output(output: Path, base_dir: Path) -> None:
     ):
         raise SystemExit(
             f"出力先に {resolved} は指定できません"
-            "（カレントディレクトリと projects フォルダーに重なる場所は不可）。"
+            "（リポジトリ直下と projects フォルダーに重なる場所は不可）。"
         )
 
 
@@ -356,7 +357,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    base_dir = Path.cwd()
+    base_dir = ROOT_DIR
     categories = load_categories(base_dir)
     output_root: Path = args.output or categories.output_root
     outputs = [

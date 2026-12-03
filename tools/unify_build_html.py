@@ -1,14 +1,14 @@
 """各 Sphinx プロジェクトの build_html.bat を同じ内容に一括で書き換える。
 
-カレントディレクトリの ``projects/*/source/conf.py`` を持つフォルダーを
+リポジトリ直下（tools の親フォルダー）の ``projects/*/source/conf.py`` を持つフォルダーを
 Sphinx プロジェクトとみなし、そのフォルダーに build_html.bat を出力する。
 バッチファイルは文字化けを避けるため ASCII のみ・CRLF 改行で出力する。
 
 使い方::
 
-    python unify_build_html.py            # 全プロジェクトを書き換える
-    python unify_build_html.py --check    # 書き換えずに差分のあるものを表示する
-    python unify_build_html.py color_introduction unity_introduction
+    python tools/unify_build_html.py            # 全プロジェクトを書き換える
+    python tools/unify_build_html.py --check    # 書き換えずに差分のあるものを表示する
+    python tools/unify_build_html.py color_introduction unity_introduction
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from sphinx_projects import BAT_NAME, add_projects_argument, find_projects
+from sphinx_projects import BAT_NAME, ROOT_DIR, add_projects_argument, find_projects
 
 # 環境変数 SPHINX_NO_OPEN が定義されているときはブラウザを開かない
 # （run_build_html.py で一括ビルドするときに使う）。
@@ -75,7 +75,7 @@ def main() -> int:
 
     content = bat_bytes()
     differs: list[Path] = []
-    for project in find_projects(Path.cwd(), args.projects):
+    for project in find_projects(ROOT_DIR, args.projects):
         bat_path = project / BAT_NAME
         if bat_path.exists() and bat_path.read_bytes() == content:
             print(f"変更なし: {bat_path}")

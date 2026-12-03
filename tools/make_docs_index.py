@@ -1,9 +1,9 @@
 """GitHub Pages の各公開先へのリンクとタイトルを並べた docs/index.html を出力する。
 
-グループと所属する文書は ``categories.toml`` に書く。グループの公開先 URL は
+グループと所属する文書は ``tools/categories.toml`` に書く。グループの公開先 URL は
 categories.toml の pages_base_url とリポジトリ名から
 ``<pages_base_url>sphinx_docs_<グループ>/`` として作る。
-カレントディレクトリの ``docs/index.html`` に、
+リポジトリ直下（tools の親フォルダー）の ``docs/index.html`` に、
 グループごとに次の内容を並べたページを出力する。
 
 * グループのタイトル（categories.toml の title）と、公開先 URL へのリンク
@@ -17,8 +17,8 @@ categories.toml の pages_base_url とリポジトリ名から
 
 使い方::
 
-    python make_docs_index.py
-    python make_docs_index.py -o site/index.html
+    python tools/make_docs_index.py
+    python tools/make_docs_index.py -o site/index.html
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ from pathlib import Path
 from sphinx_projects import (
     INDEX_NAME,
     PAGES_DIR_NAME,
+    ROOT_DIR,
     Categories,
     Category,
     conf_path_of,
@@ -155,13 +156,12 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path(PAGES_DIR_NAME) / INDEX_NAME,
-        help=f"出力先のファイル（既定: {PAGES_DIR_NAME}/{INDEX_NAME}）",
+        default=ROOT_DIR / PAGES_DIR_NAME / INDEX_NAME,
+        help=f"出力先のファイル（既定: リポジトリ直下の {PAGES_DIR_NAME}/{INDEX_NAME}）",
     )
     args = parser.parse_args()
 
-    base_dir = Path.cwd()
-    categories = load_categories(base_dir)
+    categories = load_categories(ROOT_DIR)
     output: Path = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(render_index(categories), encoding="utf-8")

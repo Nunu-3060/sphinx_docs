@@ -1,6 +1,6 @@
 """各 Sphinx プロジェクトの conf.py の copyright, author, release を一括で変更する。
 
-カレントディレクトリの ``projects/*/source/conf.py`` が対象である。
+リポジトリ直下（tools の親フォルダー）の ``projects/*/source/conf.py`` が対象である。
 
 * copyright, author, release の代入文を指定した値に書き換える。
   型ヒント付きの代入（``author: str = "..."``）にも対応し、型ヒントはそのまま残す。
@@ -13,10 +13,10 @@
 
 使い方::
 
-    python update_conf.py --release 1.1
-    python update_conf.py --copyright "2026, Nunu_3060" --author Nunu_3060
-    python update_conf.py --check                  # 書き換えずに差分を表示する
-    python update_conf.py --release 1.1 python_introduction
+    python tools/update_conf.py --release 1.1
+    python tools/update_conf.py --copyright "2026, Nunu_3060" --author Nunu_3060
+    python tools/update_conf.py --check                  # 書き換えずに差分を表示する
+    python tools/update_conf.py --release 1.1 python_introduction
 """
 
 from __future__ import annotations
@@ -25,9 +25,9 @@ import argparse
 import ast
 import sys
 from datetime import date
-from pathlib import Path
 
 from sphinx_projects import (
+    ROOT_DIR,
     ConfAssignment,
     add_projects_argument,
     conf_path_of,
@@ -196,7 +196,7 @@ def main() -> int:
         values["version"] = args.release
 
     changed = 0
-    for project in find_projects(Path.cwd(), args.projects):
+    for project in find_projects(ROOT_DIR, args.projects):
         conf_path = conf_path_of(project)
         text = read_conf_text(conf_path)
         new_text = update_text(text, values)

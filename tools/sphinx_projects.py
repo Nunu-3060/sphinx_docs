@@ -3,12 +3,14 @@
 各スクリプト（make_pages_site.py, make_readme.py, make_docs_index.py,
 run_build_html.py, unify_build_html.py, update_conf.py）から import して使う。
 
-* Sphinx プロジェクトは、カレントディレクトリの ``projects`` フォルダー直下にある
+* 各スクリプトは ``tools`` フォルダーに置き、その親フォルダー（リポジトリ直下、
+  ROOT_DIR）を基準に動く。カレントディレクトリには依存しない。
+* Sphinx プロジェクトは、ROOT_DIR の ``projects`` フォルダー直下にある
   ``source/conf.py`` を持つフォルダーとする。
 * conf.py は副作用のある処理を含む場合があるため、実行せずに ast で解析する。
   ``project = "..."`` のほか、型ヒント付きの ``project: str = "..."`` にも対応する。
-* 文書の分類（グループ）と公開用の出力先は、カレントディレクトリの
-  ``categories.toml`` に書く（読み込みは load_categories）。
+* 文書の分類（グループ）と公開用の出力先は、このファイルと同じ ``tools``
+  フォルダーの ``categories.toml`` に書く（読み込みは load_categories）。
   GitHub Pages の公開先 URL も、categories.toml の pages_base_url から作る
   （Categories.pages_url_of）。
 """
@@ -23,6 +25,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+# このファイルを置く tools フォルダーと、その親のリポジトリ直下のフォルダー
+TOOLS_DIR = Path(__file__).resolve().parent
+ROOT_DIR = TOOLS_DIR.parent
 PROJECTS_DIR = "projects"
 CONF_RELATIVE_PATH = Path("source") / "conf.py"
 BAT_NAME = "build_html.bat"
@@ -30,6 +35,7 @@ BUILD_DIR_NAME = "build"
 HTML_RELATIVE_DIR = Path(BUILD_DIR_NAME) / "html"
 INDEX_NAME = "index.html"
 CATEGORIES_NAME = "categories.toml"
+CATEGORIES_PATH = TOOLS_DIR / CATEGORIES_NAME
 # グループごとの公開用リポジトリのフォルダー名の接頭辞と、その中の公開フォルダー
 REPOSITORY_PREFIX = "sphinx_docs_"
 PAGES_DIR_NAME = "docs"
@@ -41,7 +47,7 @@ def get_projects_dir(base_dir: Path) -> Path:
     if not projects_dir.is_dir():
         raise SystemExit(
             f"{projects_dir} がありません。"
-            "projects フォルダーのあるフォルダーで実行してください。"
+            "tools フォルダーをリポジトリ直下に置いてください。"
         )
     return projects_dir
 
@@ -213,12 +219,15 @@ class Categories:
         return f"{self.pages_base_url}{category.repository_name}/"
 
 
-def load_categories(base_dir: Path) -> Categories:
+def load_categories(
+    base_dir: Path, path: Path = CATEGORIES_PATH
+) -> Categories:
     """categories.toml を読み込み、projects の全文書が 1 回ずつ分類されているか確かめる。
 
+    base_dir は projects フォルダーのあるフォルダー、path は categories.toml。
+    output_root は categories.toml のあるフォルダーからの相対パスとして解釈する。
     分類漏れ・重複・存在しないプロジェクト名があればエラーで終了する。
     """
-    path = base_dir / CATEGORIES_NAME
     if not path.is_file():
         raise SystemExit(f"{path} がありません。")
     with path.open("rb") as file:
@@ -264,7 +273,7 @@ def load_categories(base_dir: Path) -> Categories:
             f"{path} に問題があります:\n"
             + "\n".join(f"  {error}" for error in errors)
         )
-    output_root = (base_dir / str(data.get("output_root", ".."))).resolve()
+    output_root = (path.parent / str(data.get("output_root", "../.."))).resolve()
     return Categories(
         output_root=output_root,
         pages_base_url=pages_base_url.rstrip("/") + "/",

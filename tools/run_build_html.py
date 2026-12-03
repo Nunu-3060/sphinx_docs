@@ -1,6 +1,6 @@
 """各 Sphinx プロジェクトの build_html.bat を一括で実行する。
 
-カレントディレクトリの ``projects/*/build_html.bat`` を順番に実行し、
+リポジトリ直下（tools の親フォルダー）の ``projects/*/build_html.bat`` を順番に実行し、
 最後に成功・失敗・省略の一覧を表示する。各プロジェクトの出力は
 ``<プロジェクト>/build/build_html.log`` に保存する。
 
@@ -19,10 +19,10 @@
 
 使い方::
 
-    python run_build_html.py              # 変更のあったものだけビルドする
-    python run_build_html.py --force      # 変更の有無にかかわらず全件をビルドする
-    python run_build_html.py --open       # ビルド後にブラウザで index.html を開く
-    python run_build_html.py python_introduction unity_introduction
+    python tools/run_build_html.py              # 変更のあったものだけビルドする
+    python tools/run_build_html.py --force      # 変更の有無にかかわらず全件をビルドする
+    python tools/run_build_html.py --open       # ビルド後にブラウザで index.html を開く
+    python tools/run_build_html.py python_introduction unity_introduction
 """
 
 from __future__ import annotations
@@ -42,6 +42,7 @@ from sphinx_projects import (
     BUILD_DIR_NAME,
     HTML_RELATIVE_DIR,
     INDEX_NAME,
+    ROOT_DIR,
     add_projects_argument,
     find_projects,
 )
@@ -153,7 +154,7 @@ def main() -> int:
     args = parser.parse_args()
 
     # build_html.bat を持つプロジェクトを対象にする
-    projects = find_projects(Path.cwd(), args.projects, marker=BAT_NAME)
+    projects = find_projects(ROOT_DIR, args.projects, marker=BAT_NAME)
     environment = environment_lines()
     results: list[BuildResult] = []
     skipped: list[Path] = []
