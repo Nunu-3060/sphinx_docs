@@ -1,11 +1,11 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、117 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、118 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
 | [計算機科学](#computer_science) | 11 | <https://nunu-3060.github.io/sphinx_docs_computer_science/> |
-| [数学・シミュレーション](#mathematics) | 17 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
+| [数学・シミュレーション](#mathematics) | 18 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
 | [プログラミング](#programming) | 13 | <https://nunu-3060.github.io/sphinx_docs_programming/> |
 | [ソフトウェア開発](#software_development) | 14 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
 | [AI](#artificial_intelligence) | 3 | <https://nunu-3060.github.io/sphinx_docs_artificial_intelligence/> |
@@ -48,6 +48,7 @@
 | 線形代数入門 | [projects/mathematics_linear_algebra_introduction](projects/mathematics_linear_algebra_introduction) |
 | ベクトル解析入門 | [projects/mathematics_vector_calculus_introduction](projects/mathematics_vector_calculus_introduction) |
 | 双曲幾何学入門 | [projects/mathematics_hyperbolic_geometry_introduction](projects/mathematics_hyperbolic_geometry_introduction) |
+| 対称性・タイリング・群論入門 | [projects/symmetry_tiling_group_theory_introduction](projects/symmetry_tiling_group_theory_introduction) |
 | フーリエ解析・デジタル信号処理入門 | [projects/mathematics_fourier_dsp_introduction](projects/mathematics_fourier_dsp_introduction) |
 | グラフ理論入門 | [projects/mathematics_graph_introduction](projects/mathematics_graph_introduction) |
 | 確率論・離散数学入門 | [projects/mathematics_probability_discrete_introduction](projects/mathematics_probability_discrete_introduction) |
