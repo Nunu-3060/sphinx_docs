@@ -1,6 +1,6 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、118 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、119 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
@@ -9,7 +9,7 @@
 | [プログラミング](#programming) | 13 | <https://nunu-3060.github.io/sphinx_docs_programming/> |
 | [ソフトウェア開発](#software_development) | 14 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
 | [AI](#artificial_intelligence) | 3 | <https://nunu-3060.github.io/sphinx_docs_artificial_intelligence/> |
-| [グラフィックス・アート](#graphics_and_art) | 14 | <https://nunu-3060.github.io/sphinx_docs_graphics_and_art/> |
+| [グラフィックス・アート](#graphics_and_art) | 15 | <https://nunu-3060.github.io/sphinx_docs_graphics_and_art/> |
 | [ゲーム制作](#game_creation) | 15 | <https://nunu-3060.github.io/sphinx_docs_game_creation/> |
 | [技術者の仕事](#engineering_career) | 9 | <https://nunu-3060.github.io/sphinx_docs_engineering_career/> |
 | [暮らし](#life) | 12 | <https://nunu-3060.github.io/sphinx_docs_life/> |
@@ -139,6 +139,7 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 | Python によるジェネラティブミュージック | [projects/python_generative_music](projects/python_generative_music) |
 | 色彩設計入門 | [projects/color_introduction](projects/color_introduction) |
 | デザイン入門 | [projects/design_introduction](projects/design_introduction) |
+| 日本語組版・タイポグラフィ入門 | [projects/typography_introduction](projects/typography_introduction) |
 | ドット絵作成入門 | [projects/pixel_art_introduction](projects/pixel_art_introduction) |
 | 趣味としての芸術 | [projects/art_as_a_hobby](projects/art_as_a_hobby) |
 
