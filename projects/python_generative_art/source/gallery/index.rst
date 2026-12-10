@@ -330,10 +330,10 @@ k=5 のバラ曲線（5 枚花びら）。:download:`examples/polar_curves.py <.
 k=4 のバラ曲線（8 枚花びら）。:download:`examples/polar_curves.py <../../examples/polar_curves.py>` の ``rose_curve_points`` 関数。
 
 .. image:: ../_static/gallery/superformula.png
-   :alt: スーパーフォーミュラのパラメータを変えて生成した 4 種類の輪郭
+   :alt: スーパーフォーミュラのパラメーターを変えて生成した 4 種類の輪郭
    :width: 250px
 
-スーパーフォーミュラのパラメータ違いによる 4 種類の輪郭。:download:`examples/polar_curves.py <../../examples/polar_curves.py>` の ``superformula_points`` 関数。
+スーパーフォーミュラのパラメーター違いによる 4 種類の輪郭。:download:`examples/polar_curves.py <../../examples/polar_curves.py>` の ``superformula_points`` 関数。
 
 .. image:: ../_static/gallery/bezier_construction.png
    :alt: 3 次ベジェ曲線と、t=0.4 における de Casteljau のアルゴリズムの作図
@@ -627,7 +627,7 @@ L-system の書き換え規則から生成した樹木状の分岐構造。:down
    :alt: De Jong attractor の密度可視化。ハート型に流れる有機的な模様
    :width: 250px
 
-同じ形式の De Jong attractor。パラメータだけで模様が大きく変わる。:download:`examples/attractors.py <../../examples/attractors.py>`
+同じ形式の De Jong attractor。パラメーターだけで模様が大きく変わる。:download:`examples/attractors.py <../../examples/attractors.py>`
 
 .. image:: ../_static/gallery/attractor_gumowski_mira.png
    :alt: Gumowski-Mira map の密度可視化。花びら状に広がる装飾的な模様
@@ -674,13 +674,13 @@ Gray-Scott モデルによるサンゴ状（迷路状）のパターン。:downl
    :alt: Gray-Scott モデルによる水玉状のパターン
    :width: 250px
 
-同じ Gray-Scott モデルで、パラメータ違いによる水玉状のパターン。:download:`examples/reaction_diffusion.py <../../examples/reaction_diffusion.py>`
+同じ Gray-Scott モデルで、パラメーター違いによる水玉状のパターン。:download:`examples/reaction_diffusion.py <../../examples/reaction_diffusion.py>`
 
 .. image:: ../_static/gallery/reaction_diffusion_worms.png
    :alt: Gray-Scott モデルによるミミズ状のパターン
    :width: 250px
 
-同じくパラメータ違いによるミミズ状のパターン。:download:`examples/reaction_diffusion.py <../../examples/reaction_diffusion.py>`
+同じくパラメーター違いによるミミズ状のパターン。:download:`examples/reaction_diffusion.py <../../examples/reaction_diffusion.py>`
 
 パーティクルシステム
 ----------------------

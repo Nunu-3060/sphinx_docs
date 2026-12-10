@@ -1,6 +1,6 @@
 """サイクロイド族の曲線によるスピログラフ模様。
 
-円が直線や別の円に沿って滑らずに転がるとき、円周上の1点が描く
+円が直線や別の円に沿って滑らずに転がるとき、円周上の 1 点が描く
 軌跡を **サイクロイド族** の曲線と呼ぶ。転がる円の外側の点を
 追いかけると花びらのような模様（エピトロコイド）に、固定円の
 内側を転がる円の点を追いかけると星形のような模様（ハイポ
@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw
 def cycloid_points(
     radius: float, num_points: int, revolutions: float
 ) -> np.ndarray:
-    """半径 radius の円が直線上を転がるときの、円周上の1点の軌跡。
+    """半径 radius の円が直線上を転がるときの、円周上の 1 点の軌跡。
 
     :math:`x = r(t - \\sin t)`, :math:`y = r(1 - \\cos t)` という
     古典的なサイクロイドの式をそのままベクトル化しただけである。
@@ -39,7 +39,7 @@ def hypotrochoid_points(
 
     ``fixed_radius`` / ``rolling_radius`` の最大公約数から、曲線が
     ちょうど閉じるまでに転がる円が何周する必要があるかを求め、
-    その分だけパラメータ ``t`` を動かす。
+    その分だけパラメーター ``t`` を動かす。
     """
     g: int = math.gcd(fixed_radius, rolling_radius)
     revolutions: int = rolling_radius // g

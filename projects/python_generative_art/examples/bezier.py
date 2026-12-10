@@ -6,7 +6,7 @@
 
 ベジェ曲線は端点以外の制御点を通らないため、「与えた点を全て通る
 なめらかな曲線」が欲しい場合は、Catmull-Rom スプラインを使う。
-Catmull-Rom スプラインの各区間は3次ベジェ曲線に変換できるため、
+Catmull-Rom スプラインの各区間は 3 次ベジェ曲線に変換できるため、
 同じ de Casteljau のアルゴリズムで描ける。
 """
 
@@ -18,10 +18,10 @@ from PIL import Image, ImageDraw
 
 def de_casteljau(control_points: np.ndarray, t: np.ndarray) -> np.ndarray:
     """制御点 ``control_points`` (形状 ``(n + 1, 2)``) で決まる n 次の
-    ベジェ曲線上の点を、パラメータ ``t`` (形状 ``(m,)``) ごとに求める。
+    ベジェ曲線上の点を、パラメーター ``t`` (形状 ``(m,)``) ごとに求める。
 
-    隣り合う制御点を ``t`` の割合で線形補間すると、点が1つ少ない列が
-    できる。これを点が1つになるまで繰り返す。全ての ``t`` をまとめて
+    隣り合う制御点を ``t`` の割合で線形補間すると、点が 1 つ少ない列が
+    できる。これを点が 1 つになるまで繰り返す。全ての ``t`` をまとめて
     計算するため、途中の点列は形状 ``(点の数, m, 2)`` の配列で持つ。
     戻り値の形状は ``(m, 2)``。
     """
@@ -38,10 +38,10 @@ def de_casteljau(control_points: np.ndarray, t: np.ndarray) -> np.ndarray:
 def de_casteljau_levels(
     control_points: np.ndarray, t: float
 ) -> list[np.ndarray]:
-    """1つの ``t`` について、de Casteljau のアルゴリズムの途中経過を返す。
+    """1 つの ``t`` について、de Casteljau のアルゴリズムの途中経過を返す。
 
-    戻り値の先頭は制御点そのもので、以降は線形補間のたびに点が1つずつ
-    減っていき、最後の要素が曲線上の1点になる。作図の説明用。
+    戻り値の先頭は制御点そのもので、以降は線形補間のたびに点が 1 つずつ
+    減っていき、最後の要素が曲線上の 1 点になる。作図の説明用。
     """
     levels: list[np.ndarray] = [control_points]
     while len(levels[-1]) > 1:
@@ -52,10 +52,10 @@ def de_casteljau_levels(
 
 def catmull_rom_to_bezier(points: np.ndarray, closed: bool) -> np.ndarray:
     """点列 ``points`` (形状 ``(n, 2)``) を全て通る Catmull-Rom スプラインを、
-    3次ベジェ曲線の区間の列 (形状 ``(区間数, 4, 2)``) に変換する。
+    3 次ベジェ曲線の区間の列 (形状 ``(区間数, 4, 2)``) に変換する。
 
     点 ``p1`` から ``p2`` への区間では、``p1`` での接線を前後の点の差
-    ``(p2 - p0) / 2`` とする。3次ベジェ曲線の端点での接線は
+    ``(p2 - p0) / 2`` とする。3 次ベジェ曲線の端点での接線は
     ``3 * (制御点 - 端点)`` なので、内側の制御点は
     ``p1 + (p2 - p0) / 6`` と ``p2 - (p3 - p1) / 6`` になる。
     ``closed`` が真なら最後の点と最初の点も結んだ閉曲線にする。
@@ -83,9 +83,9 @@ def catmull_rom_to_bezier(points: np.ndarray, closed: bool) -> np.ndarray:
 def sample_bezier_segments(
     segments: np.ndarray, samples_per_segment: int
 ) -> np.ndarray:
-    """3次ベジェ曲線の区間の列を、1本の折れ線の点列に変換する。
+    """3 次ベジェ曲線の区間の列を、1 本の折れ線の点列に変換する。
 
-    隣り合う区間は端点を共有するため、2番目以降の区間では先頭の点を
+    隣り合う区間は端点を共有するため、2 番目以降の区間では先頭の点を
     除いて重複をなくす。
     """
     t: np.ndarray = np.linspace(0.0, 1.0, samples_per_segment)
@@ -115,7 +115,7 @@ def _draw_dot(
 def render_construction(
     control_points: np.ndarray, t: float, size: int = 480
 ) -> Image.Image:
-    """3次ベジェ曲線と、ある ``t`` における de Casteljau の作図を描く。
+    """3 次ベジェ曲線と、ある ``t`` における de Casteljau の作図を描く。
 
     灰色の折れ線が制御点を結んだ多角形(制御多角形)、色付きの線分が
     線形補間を繰り返す途中経過、赤い点が曲線上の点である。
@@ -152,7 +152,7 @@ def random_blob_points(
 ) -> np.ndarray:
     """円周上に等間隔で置いた点の半径を、ランダムに伸び縮みさせた点列。
 
-    ``jitter`` は半径を変化させる割合で、0なら正多角形の頂点になる。
+    ``jitter`` は半径を変化させる割合で、0 なら正多角形の頂点になる。
     """
     angles: np.ndarray = np.linspace(
         0.0, 2.0 * math.pi, num_points, endpoint=False
@@ -195,12 +195,12 @@ def render_strands(
     width: int = 600,
     height: int = 480,
 ) -> Image.Image:
-    """下端から上端へ伸びる多数の3次ベジェ曲線を重ね、髪や草のような
+    """下端から上端へ伸びる多数の 3 次ベジェ曲線を重ね、髪や草のような
     流れる線の束を描く。
 
-    内側の2つの制御点の横方向のずれを、曲線の番号に対する正弦波で
+    内側の 2 つの制御点の横方向のずれを、曲線の番号に対する正弦波で
     決めるため、隣り合う曲線は似た形になり、全体として波打つ流れになる。
-    そこに小さな乱数を加えて、1本ずつの揺らぎを出している。
+    そこに小さな乱数を加えて、1 本ずつの揺らぎを出している。
     """
     image: Image.Image = Image.new("RGBA", (width, height), (20, 24, 40, 255))
     layer: Image.Image = Image.new("RGBA", (width, height), (0, 0, 0, 0))

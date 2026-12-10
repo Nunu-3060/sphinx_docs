@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 class Particle:
     """位置・速度・加速度を ``np.ndarray`` で保持するパーティクル。
 
-    ``apply_force`` で力を加え、``update`` で1ステップ分の運動を
+    ``apply_force`` で力を加え、``update`` で 1 ステップ分の運動を
     オイラー積分によって進める。力は毎ステップ加速度に蓄積され、
     ``update`` の最後にリセットされる（次のフレームに持ち越さない）。
     """
@@ -38,7 +38,7 @@ class Particle:
         self.acceleration = self.acceleration + force / self.mass
 
     def update(self, dt: float) -> None:
-        """オイラー積分で速度・位置を1ステップ更新し、加速度を0に戻す。"""
+        """オイラー積分で速度・位置を 1 ステップ更新し、加速度を 0 に戻す。"""
         self.velocity = self.velocity + self.acceleration * dt
         self.position = self.position + self.velocity * dt
         self.acceleration = np.zeros(2, dtype=float)
@@ -52,7 +52,7 @@ def repulsion_forces(
     """全パーティクル間に働く反発力を、ループを使わず一括計算する。
 
     ``positions`` は shape ``(N, 2)``。各粒子の受ける反発力の合計を
-    同じ shape で返す。力の大きさは距離の2乗に反比例させ、
+    同じ shape で返す。力の大きさは距離の 2 乗に反比例させ、
     ``min_distance`` で発散を防ぐ（ソフトニング）。
     """
     diff: np.ndarray = positions[:, None, :] - positions[None, :, :]
@@ -63,7 +63,8 @@ def repulsion_forces(
     dist: np.ndarray = np.sqrt(dist_sq)
     direction: np.ndarray = diff / dist[..., None]
     magnitude: np.ndarray = strength / dist_sq
-    return np.sum(direction * magnitude[..., None], axis=1)
+    force: np.ndarray = np.sum(direction * magnitude[..., None], axis=1)
+    return force
 
 
 def simulate_gravity_bounce(
@@ -135,10 +136,10 @@ def verlet_step(
     dt: float,
     damping: float = 0.995,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """位置ベースのVerlet積分で1ステップ進める。
+    """位置ベースの Verlet 積分で 1 ステップ進める。
 
     ``Particle`` クラスは速度を明示的な状態として持ち、力を毎ステップ
-    加速度に蓄積してから積分する **力ベース** の方式だった。Verlet積分
+    加速度に蓄積してから積分する **力ベース** の方式だった。Verlet 積分
     はこれとは異なり、速度を陽には持たず、前ステップの位置との差分
     ``position - previous_position`` を「暗黙の速度」として扱う。
 
@@ -150,7 +151,7 @@ def verlet_step(
     速度を明示的に持たないこの方式は、後述する距離拘束(constraint)を
     位置に対して直接押し引きするだけで安定して解けるという利点があり、
     ロープやクロスのような、多数の点が拘束で連結された系でよく使われる
-    (Thomas Jakobsenの "Advanced Character Physics", 2001)。
+    (Thomas Jakobsen の "Advanced Character Physics", 2001)。
     """
     velocity_like: np.ndarray = (positions - previous_positions) * damping
     new_positions: np.ndarray = (
@@ -165,13 +166,13 @@ def satisfy_distance_constraints(
     pinned: set[int],
     iterations: int = 10,
 ) -> np.ndarray:
-    """2点間の距離を ``rest_length`` に近づける拘束を繰り返し解く。
+    """2 点間の距離を ``rest_length`` に近づける拘束を繰り返し解く。
 
-    各拘束 ``(i, j, rest_length)`` について、2点の距離と目標距離との
-    差の半分ずつを、互いに離れる/近づく向きに押し戻す。1回の反復では
-    他の拘束とのつじつまが合わなくなる(1つ直すと別の1つがずれる)ため、
+    各拘束 ``(i, j, rest_length)`` について、2 点の距離と目標距離との
+    差の半分ずつを、互いに離れる/近づく向きに押し戻す。1 回の反復では
+    他の拘束とのつじつまが合わなくなる(1 つ直すと別の 1 つがずれる)ため、
     ``iterations`` 回繰り返すことで全体を緩やかに目標距離へ収束させる
-    (Gauss-Seidel法に近い緩和法)。``pinned`` に含まれる点は固定点として
+    (Gauss-Seidel 法に近い緩和法)。``pinned`` に含まれる点は固定点として
     動かさない。
     """
     positions = positions.copy()
@@ -203,7 +204,7 @@ def simulate_rope(
     left_anchor: tuple[float, float] = (1.0, 9.0),
     right_anchor: tuple[float, float] = (9.0, 9.0),
 ) -> np.ndarray:
-    """両端を固定したロープが、重力で垂れ下がる様子をVerlet積分で解く。
+    """両端を固定したロープが、重力で垂れ下がる様子を Verlet 積分で解く。
 
     両端の間の直線距離より ``length`` (ロープの全長)を長めに取ることで
     「たるみ」を持たせておく。戻り値は最終形状 ``(n_points, 2)``で、
@@ -249,7 +250,7 @@ def simulate_cloth(
 ) -> np.ndarray:
     """上端の両端だけを固定した格子状の布が、重力で垂れる様子を解く。
 
-    ロープが1本の鎖(隣接点だけを結ぶ拘束)だったのに対し、クロスは
+    ロープが 1 本の鎖(隣接点だけを結ぶ拘束)だったのに対し、クロスは
     格子状に並んだ点を縦横の拘束で結ぶ。斜め方向の拘束(シア拘束)を
     加えていないため、正方形のマスが台形状に歪みながら垂れる、
     やや伸縮性の高い布になる。
@@ -305,7 +306,7 @@ def _to_pixels(
     world: float = 10.0,
     margin: float = 20.0,
 ) -> np.ndarray:
-    """シミュレーション座標(原点左下、y上向き)を画像座標へ変換する。"""
+    """シミュレーション座標(原点左下、y 上向き)を画像座標へ変換する。"""
     scale: float = (min(width, height) - 2 * margin) / world
     pixels: np.ndarray = positions.copy()
     pixels[..., 0] = margin + pixels[..., 0] * scale

@@ -4,8 +4,8 @@ HSV(HSB)の明度 V は RGB の最大成分をそのまま表しているだけ�
 人間が感じる明るさとは一致しない。V を固定して色相だけを回すと、
 黄色は明るく、青は暗く見える。Björn Ottosson (2020) の **OKLab** は、
 座標の差が見た目の色の差にほぼ比例するよう設計された色空間で、
-明るさ L と、2つの色度軸 a(緑-赤)・b(青-黄)から成る。
-ここでは sRGB と OKLab の相互変換を NumPy で自前実装し、次の2つを
+明るさ L と、2 つの色度軸 a(緑-赤)・b(青-黄)から成る。
+ここでは sRGB と OKLab の相互変換を NumPy で自前実装し、次の 2 つを
 確かめる。
 
 1. HSV と OKLCH(OKLab の極座標表示)で色相を回したときの、
@@ -19,7 +19,7 @@ from PIL import Image
 
 from palette import hsv_to_rgb
 
-# 線形 sRGB -> LMS(錐体応答に近い3成分)への変換行列。
+# 線形 sRGB -> LMS(錐体応答に近い 3 成分)への変換行列。
 _RGB_TO_LMS: np.ndarray = np.array([
     [0.4122214708, 0.5363325363, 0.0514459929],
     [0.2119034982, 0.6806995451, 0.1073969566],
@@ -94,7 +94,7 @@ def oklch_to_srgb(
 def mix_srgb(
     start: np.ndarray, end: np.ndarray, t: np.ndarray
 ) -> np.ndarray:
-    """2色を sRGB の値のまま線形補間する。t は形状 (steps,) の配列。"""
+    """2 色を sRGB の値のまま線形補間する。t は形状 (steps,) の配列。"""
     result: np.ndarray = start + (end - start) * t[:, np.newaxis]
     return result
 
@@ -102,7 +102,7 @@ def mix_srgb(
 def mix_oklab(
     start: np.ndarray, end: np.ndarray, t: np.ndarray
 ) -> np.ndarray:
-    """2色を OKLab 空間で線形補間し、sRGB 値に戻す。"""
+    """2 色を OKLab 空間で線形補間し、sRGB 値に戻す。"""
     lab_start: np.ndarray = srgb_to_oklab(start)
     lab_end: np.ndarray = srgb_to_oklab(end)
     return oklab_to_srgb(lab_start + (lab_end - lab_start) * t[:, np.newaxis])
@@ -141,8 +141,8 @@ def main() -> None:
     steps: int = 480
     hues: np.ndarray = np.linspace(0.0, 1.0, steps, endpoint=False)
 
-    # 上2段: HSV で S=V=1 のまま色相を回した帯と、その明るさ。
-    # 下2段: OKLCH で L・C を固定して色相を回した帯と、その明るさ。
+    # 上 2 段: HSV で S=V=1 のまま色相を回した帯と、その明るさ。
+    # 下 2 段: OKLCH で L・C を固定して色相を回した帯と、その明るさ。
     hsv_band: np.ndarray = hsv_to_rgb(hues, 1.0, 1.0)
     oklch_band: np.ndarray = oklch_to_srgb(0.75, 0.12, hues)
     render_bands(
@@ -154,7 +154,7 @@ def main() -> None:
         ]
     ).save("oklab_hue_lightness.png")
 
-    # 同じ2色の間を、sRGB の値のまま補間した場合(上)と
+    # 同じ 2 色の間を、sRGB の値のまま補間した場合(上)と
     # OKLab で補間した場合(下)を比べる。
     t: np.ndarray = np.linspace(0.0, 1.0, steps)
     pairs: list[tuple[np.ndarray, np.ndarray]] = [

@@ -1,10 +1,10 @@
 """Wave Function Collapse(WFC)による、隣接制約を満たすタイル配置。
 
 格子の各セルに「まだ置ける可能性のあるタイルの集合」を持たせ、
-次の2つの操作を、全てのセルのタイルが1つに決まるまで繰り返す。
+次の 2 つの操作を、全てのセルのタイルが 1 つに決まるまで繰り返す。
 
 観測(observe)
-    候補がもっとも少ないセルを1つ選び、候補の中から1枚を
+    候補がもっとも少ないセルを 1 つ選び、候補の中から 1 枚を
     ランダムに選んで確定させる。
 伝播(propagate)
     確定によって、隣のセルで辺がつながらなくなった候補を取り除く。
@@ -27,8 +27,8 @@ def pipe_tiles() -> np.ndarray:
     """配管タイルの一覧を、形状 (タイル数, 4) の配列で返す。
 
     各行は上・右・下・左の辺に管がつながっているか(1)いないか(0)を
-    表す。4辺の 0/1 の組み合わせ16通りのうち、管が1辺にしか
-    つながらない「行き止まり」の4通りを除いた12枚を使う。
+    表す。4 辺の 0/1 の組み合わせ 16 通りのうち、管が 1 辺にしか
+    つながらない「行き止まり」の 4 通りを除いた 12 枚を使う。
     """
     tiles: list[list[int]] = []
     for code in range(16):
@@ -66,7 +66,7 @@ def _propagate(
             nc: int = c + dc
             if not (0 <= nr < rows and 0 <= nc < cols):
                 continue
-            # (r, c) に残っている候補のどれか1つとでもつながるタイルだけ残す。
+            # (r, c) に残っている候補のどれか 1 つとでもつながるタイルだけ残す。
             allowed: np.ndarray = compat[d][wave[r, c]].any(axis=0)
             reduced: np.ndarray = wave[nr, nc] & allowed
             if not reduced.any():
@@ -88,7 +88,7 @@ def wave_function_collapse(
     """WFC でタイルを配置し、形状 (rows, cols) のタイル番号配列を返す。
 
     格子の外周では、外側へ向かう辺に管がつながらないタイルだけを
-    候補として始める。候補が1つも残らないセルが出る(矛盾する)と、
+    候補として始める。候補が 1 つも残らないセルが出る(矛盾する)と、
     それ以上は進められないため、最初からやり直す。
     """
     compat: np.ndarray = compatibility(tiles)
@@ -107,7 +107,8 @@ def wave_function_collapse(
         while ok:
             counts: np.ndarray = wave.sum(axis=2)
             if (counts == 1).all():
-                return wave.argmax(axis=2)
+                result: np.ndarray = wave.argmax(axis=2)
+                return result
 
             # 観測: 候補がもっとも少ないセル(同数なら乱数で選ぶ)を確定させる。
             score: np.ndarray = np.where(
@@ -186,7 +187,7 @@ def main() -> None:
     grid = wave_function_collapse(tiles, weighted, 24, 24, rng)
     render_pipes(grid, tiles).save("wfc_weighted.png")
 
-    # 参考: 12枚のタイルを、隙間を空けて横に並べた一覧画像。
+    # 参考: 12 枚のタイルを、隙間を空けて横に並べた一覧画像。
     tile_size: int = 40
     gap: int = 8
     catalog: Image.Image = Image.new(

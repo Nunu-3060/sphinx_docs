@@ -1,7 +1,7 @@
 """同じ単純な模様を、配色だけを変えて描き比べる。
 
-格子の各マスに、背景色と、円・四分円・半円のどれか1つの図形を描く
-だけの模様を使う。図形の種類・向き・色の選び方(乱数)は1度だけ
+格子の各マスに、背景色と、円・四分円・半円のどれか 1 つの図形を描く
+だけの模様を使う。図形の種類・向き・色の選び方(乱数)は 1 度だけ
 決めておき、色を取り出すパレットだけを差し替えることで、配色の
 違いだけが見た目に与える影響を確かめる。
 """
@@ -21,7 +21,7 @@ class Layout:
     """模様の配置。全ての配列は形状 (rows, cols)。
 
     ``shape`` は図形の種類(0=円、1=四分円、2=半円)、``turn`` は
-    図形の向き(90度単位)、``u_back`` と ``u_front`` は背景色と図形の
+    図形の向き(90 度単位)、``u_back`` と ``u_front`` は背景色と図形の
     色を選ぶための 0.0-1.0 の乱数。
     """
 
@@ -57,7 +57,7 @@ def draw_tile(
     back: Color,
     front: Color,
 ) -> None:
-    """1マス分の背景と図形を描く。"""
+    """1 マス分の背景と図形を描く。"""
     right: int = left + size
     bottom: int = top + size
     draw.rectangle((left, top, right - 1, bottom - 1), fill=back)
@@ -67,7 +67,7 @@ def draw_tile(
             (left + margin, top + margin, right - margin, bottom - margin),
             fill=front,
         )
-    elif shape == 1:  # マスの角を中心とし、半径がマスの1辺に等しい四分円
+    elif shape == 1:  # マスの角を中心とし、半径がマスの 1 辺に等しい四分円
         corners: list[tuple[int, int]] = [
             (left, top), (right, top), (right, bottom), (left, bottom)
         ]
@@ -143,7 +143,7 @@ def main() -> None:
         "color_pattern_random.png"
     )
 
-    # 2. soft トーンに固定し、色相環を5等分したトーンイントーン配色。
+    # 2. soft トーンに固定し、色相環を 5 等分したトーンイントーン配色。
     hues: list[float] = [0.02 + i / 5 for i in range(5)]
     render_pattern(layout, tone_in_tone_palette("soft", hues)).save(
         "color_pattern_tone.png"

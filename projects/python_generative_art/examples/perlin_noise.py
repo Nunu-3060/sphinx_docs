@@ -1,4 +1,4 @@
-"""NumPy を用いた自前の2Dパーリンノイズ実装。
+"""NumPy を用いた自前の 2D パーリンノイズ実装。
 
 外部のノイズ専用ライブラリには頼らず、Ken Perlin の
 "Improving Noise" (2002) で示された改良版アルゴリズムを
@@ -9,15 +9,15 @@
 1. 平面を整数格子に区切り、各格子点に固定のランダムな勾配ベクトルを割り当てる
    （実際には勾配ベクトルの集合と、座標をその集合の添字に変換するための
    ハッシュ用の並び替えテーブル ``perm`` を用意する）。
-2. 評価したい座標が属する格子セルの4隅について、格子点から座標までの
+2. 評価したい座標が属する格子セルの 4 隅について、格子点から座標までの
    変位ベクトルと勾配ベクトルの内積を取る。
-3. 4つの内積値を、なめらかな補間曲線（fade関数）を使ったバイリニア補間で
-   合成し、1点のノイズ値を得る。
+3. 4 つの内積値を、なめらかな補間曲線（fade 関数）を使ったバイリニア補間で
+   合成し、1 点のノイズ値を得る。
 """
 
 import numpy as np
 
-# 2Dで使用する8方向の勾配ベクトル。
+# 2D で使用する 8 方向の勾配ベクトル。
 _GRADIENTS: np.ndarray = np.array(
     [
         [1, 1], [-1, 1], [1, -1], [-1, -1],
@@ -28,11 +28,11 @@ _GRADIENTS: np.ndarray = np.array(
 
 
 def make_permutation(seed: int | None = None) -> np.ndarray:
-    """0-255 をシャッフルした並び替えテーブルを、長さ512に複製して返す。
+    """0-255 をシャッフルした並び替えテーブルを、長さ 512 に複製して返す。
 
     座標を勾配ベクトルの添字に変換する際のハッシュ関数として使う。
     末尾で格子座標が +1 されてもインデックスが配列範囲を超えないよう、
-    テーブルを2つ連結しておく（ラップアラウンドの簡易実装）。
+    テーブルを 2 つ連結しておく（ラップアラウンドの簡易実装）。
     """
     rng: np.random.Generator = np.random.default_rng(seed)
     perm: np.ndarray = np.arange(256, dtype=np.int64)
@@ -41,9 +41,9 @@ def make_permutation(seed: int | None = None) -> np.ndarray:
 
 
 def _fade(t: np.ndarray) -> np.ndarray:
-    """5次のイーズ曲線 6t^5 - 15t^4 + 10t^3 。
+    """5 次のイーズ曲線 6t^5 - 15t^4 + 10t^3 。
 
-    両端で1階・2階微分が0になり、格子の継ぎ目が滑らかにつながる。
+    両端で 1 階・2 階微分が 0 になり、格子の継ぎ目が滑らかにつながる。
     """
     result: np.ndarray = t * t * t * (t * (t * 6 - 15) + 10)
     return result
@@ -76,7 +76,7 @@ def perlin2d(x: np.ndarray, y: np.ndarray, perm: np.ndarray) -> np.ndarray:
     u: np.ndarray = _fade(xf)
     v: np.ndarray = _fade(yf)
 
-    # 格子セルの4隅のハッシュ値
+    # 格子セルの 4 隅のハッシュ値
     aa: np.ndarray = perm[perm[xi] + yi]
     ab: np.ndarray = perm[perm[xi] + yi + 1]
     ba: np.ndarray = perm[perm[xi + 1] + yi]
@@ -143,12 +143,12 @@ def domain_warp2d(
     warp_strength: float = 4.0,
     iterations: int = 2,
 ) -> np.ndarray:
-    """ドメインワーピング: fBmの評価座標そのものをノイズで歪める。
+    """ドメインワーピング: fBm の評価座標そのものをノイズで歪める。
 
     通常の fBm ``fbm(p)`` に対し、まず座標をずらすためのベクトル場
     ``q(p) = (fbm(p + o0), fbm(p + o1))`` をノイズから作り、
     ``fbm(p + warp_strength * q(p))`` を評価する。これを繰り返し適用する
-    （``iterations`` 回）ことで、格子状のfBmだけでは出せない、渦を巻いた
+    （``iterations`` 回）ことで、格子状の fBm だけでは出せない、渦を巻いた
     ような有機的な模様が得られる（Inigo Quilez, "Domain Warping"）。
     """
     warped_x: np.ndarray = x

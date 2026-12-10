@@ -1,7 +1,7 @@
 """ボロノイ図とドロネー三角形分割。
 
 複数の「種点」を平面上に散らし、各点を最も近い種点で塗り分けると
-**ボロノイ図** になる。:doc:`../shapes` で扱った距離関数を、1つの
+**ボロノイ図** になる。:doc:`../shapes` で扱った距離関数を、1 つの
 図形ではなく多数の点に対して同時に評価し、最小値を与えた種点の
 番号で塗り分ける、という一般化として捉えられる。隣り合う領域どうし
 の種点を線で結ぶと、ボロノイ図の双対グラフである **ドロネー三角形
@@ -19,24 +19,26 @@ def minkowski_distance(dx: np.ndarray, dy: np.ndarray, p: float) -> np.ndarray:
     碁盤の目状の道を歩く距離）、``p=2`` で通常の **ユークリッド距離**
     になる。``p`` を無限大に近づけた極限は、``dx``・``dy`` のうち
     絶対値が大きい方だけで決まる **チェビシェフ距離** （将棋の王が
-    1手で動ける距離、といったイメージ）に収束するため、``p`` が
+    1 手で動ける距離、といったイメージ）に収束するため、``p`` が
     有限でない場合はこの極限の式を直接使う。
     """
     if np.isinf(p):
-        return np.maximum(np.abs(dx), np.abs(dy))
-    return (np.abs(dx) ** p + np.abs(dy) ** p) ** (1.0 / p)
+        chebyshev: np.ndarray = np.maximum(np.abs(dx), np.abs(dy))
+        return chebyshev
+    distance: np.ndarray = (np.abs(dx) ** p + np.abs(dy) ** p) ** (1.0 / p)
+    return distance
 
 
 def voronoi_regions(
     points: np.ndarray, width: int, height: int, p: float = 2.0
 ) -> np.ndarray:
-    """各画素について、最も近い種点の番号(領域ID)を求める。
+    """各画素について、最も近い種点の番号(領域 ID)を求める。
 
     ``points`` は形状 ``(N, 2)`` の座標配列。距離の測り方は ``p``
     （ミンコフスキー距離の次数）で切り替えられ、既定のユークリッド
     距離 (``p=2``) 以外に、マンハッタン距離 (``p=1``) やチェビシェフ
     距離 (``p=numpy.inf``) も指定できる。戻り値は形状
-    ``(height, width)`` の整数配列で、値は0からN-1の領域ID。
+    ``(height, width)`` の整数配列で、値は 0 から N-1 の領域 ID。
     """
     xs: np.ndarray
     ys: np.ndarray
@@ -48,7 +50,8 @@ def voronoi_regions(
     dx: np.ndarray = xs[np.newaxis, :, :] - px
     dy: np.ndarray = ys[np.newaxis, :, :] - py
     distances: np.ndarray = minkowski_distance(dx, dy, p)
-    return np.argmin(distances, axis=0)
+    labels: np.ndarray = np.argmin(distances, axis=0)
+    return labels
 
 
 def render_mosaic(
@@ -81,10 +84,10 @@ def render_edges(
 
 
 def adjacent_pairs(region_id: np.ndarray) -> set[tuple[int, int]]:
-    """ラスタ上で隣接している領域番号の組を、ドロネーの辺として集める。
+    """ラスター上で隣接している領域番号の組を、ドロネーの辺として集める。
 
-    2つの領域が画素単位で隣接している(=ボロノイ図で境界を共有する)
-    なら、その2つの種点はドロネー三角形分割でも辺で結ばれる、という
+    2 つの領域が画素単位で隣接している(=ボロノイ図で境界を共有する)
+    なら、その 2 つの種点はドロネー三角形分割でも辺で結ばれる、という
     性質を利用して、明示的な三角形分割アルゴリズムを使わずに辺を
     求めている。
     """

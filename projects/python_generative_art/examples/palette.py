@@ -3,11 +3,11 @@
 HSB(HSV)色空間では色相を環状の値として扱えるため、基準の色相に
 オフセットを加えるだけで「類似色」「補色」「トライアド」
 「スプリットコンプリメンタリー」といった配色パターンを機械的に
-生成できる。標準ライブラリの ``colorsys`` には頼らず、HSV->RGB変換
-そのものをNumPyでベクトル化して自前実装した上で、次の3つを実装する。
+生成できる。標準ライブラリの ``colorsys`` には頼らず、HSV->RGB 変換
+そのものを NumPy でベクトル化して自前実装した上で、次の 3 つを実装する。
 
 1. 色相スキームに基づくパレット生成とスウォッチ画像の描画
-2. 2色間をHSB空間で滑らかに補間するグラデーションの生成
+2. 2 色間を HSB 空間で滑らかに補間するグラデーションの生成
    （色相環の短い弧を通るように補間する）
 3. 既存の画像から ``Image.quantize`` で支配的な色を抽出し、
    パレットとして描画する
@@ -27,12 +27,12 @@ def hsv_to_rgb(
     saturation: np.ndarray | float,
     value: np.ndarray | float,
 ) -> np.ndarray:
-    """HSV(色相・彩度・明度)を六角錐モデルに基づきRGBへ変換する。
+    """HSV(色相・彩度・明度)を六角錐モデルに基づき RGB へ変換する。
 
     hue・saturation・value はいずれもスカラーか、互いにブロード
-    キャスト可能なNumPy配列で、すべて 0.0-1.0 の範囲（色相は1周=1.0の
-    環状の値）として扱う。戻り値は入力の形状の末尾にRGB用の軸
-    (長さ3、値は0.0-1.0)を追加した形状の配列になる。
+    キャスト可能な NumPy 配列で、すべて 0.0-1.0 の範囲（色相は 1 周=1.0 の
+    環状の値）として扱う。戻り値は入力の形状の末尾に RGB 用の軸
+    (長さ 3、値は 0.0-1.0)を追加した形状の配列になる。
     """
     h: np.ndarray
     s: np.ndarray
@@ -49,7 +49,7 @@ def hsv_to_rgb(
     m: np.ndarray = v - chroma
     zero: np.ndarray = np.zeros_like(chroma)
 
-    # h_prime の整数部が 0-5 のどの区間(60度ごとの6区間)に
+    # h_prime の整数部が 0-5 のどの区間(60 度ごとの 6 区間)に
     # 入るかで、(chroma, x, 0) をどの成分に割り当てるかが変わる。
     sector: np.ndarray = np.floor(h_prime).astype(np.int64) % 6
     conditions: list[np.ndarray] = [sector == i for i in range(6)]
@@ -71,7 +71,7 @@ def hsv_to_rgb(
 def _hsv_to_rgb255(
     hue: float, saturation: float, value: float
 ) -> tuple[int, int, int]:
-    """0.0-1.0のHSV値を0-255のRGBタプルに変換する。"""
+    """0.0-1.0 の HSV 値を 0-255 の RGB タプルに変換する。"""
     rgb: np.ndarray = (hsv_to_rgb(hue, saturation, value) * 255).round()
     r, g, b = rgb.astype(int)
     return (int(r), int(g), int(b))
@@ -83,9 +83,9 @@ def hue_scheme(
     saturation: float = 0.75,
     value: float = 0.9,
 ) -> list[tuple[int, int, int]]:
-    """基準色相 base_hue に offsets を加えた色相群をRGBパレットとして返す。
+    """基準色相 base_hue に offsets を加えた色相群を RGB パレットとして返す。
 
-    base_hue と offsets はすべて 0.0-1.0 (1周=1.0) で表す。offsets の
+    base_hue と offsets はすべて 0.0-1.0 (1 周=1.0) で表す。offsets の
     与え方を変えるだけで、類似色・補色・トライアドなど任意の配色
     パターンを表現できる。
     """
@@ -104,14 +104,14 @@ def analogous_palette(
 
 
 def complementary_palette(base_hue: float) -> list[tuple[int, int, int]]:
-    """base_hue とその補色(色相環上で180度反対)の2色パレット。"""
+    """base_hue とその補色(色相環上で 180 度反対)の 2 色パレット。"""
     return hue_scheme(base_hue, [0.0, 0.5])
 
 
 def split_complementary_palette(
     base_hue: float, split: float = 1 / 12
 ) -> list[tuple[int, int, int]]:
-    """base_hue と、その補色の両隣2色から成る3色パレット。
+    """base_hue と、その補色の両隣 2 色から成る 3 色パレット。
 
     補色そのものを使うより穏やかな対比になる。
     """
@@ -119,15 +119,15 @@ def split_complementary_palette(
 
 
 def triadic_palette(base_hue: float) -> list[tuple[int, int, int]]:
-    """色相環を三等分した3色パレット(トライアド配色)。"""
+    """色相環を三等分した 3 色パレット(トライアド配色)。"""
     return hue_scheme(base_hue, [0.0, 1 / 3, 2 / 3])
 
 
-# PCCS(日本色彩研究所の実用配色体系)が定義する12のトーン。
+# PCCS(日本色彩研究所の実用配色体系)が定義する 12 のトーン。
 # それぞれ「鮮やかさ・明るさの印象」を彩度・明度の組み合わせとして
-# 代表させたもので、PCCSの図版と同じく4列3行のグリッドで
-# 並べられる順に定義している(vivid〜deepが上段、light〜darkが
-# 中段、pale〜dark_grayishが下段)。
+# 代表させたもので、PCCS の図版と同じく 4 列 3 行のグリッドで
+# 並べられる順に定義している(vivid〜deep が上段、light〜dark が
+# 中段、pale〜dark_grayish が下段)。
 PCCS_TONES: dict[str, tuple[float, float]] = {
     "vivid": (1.00, 0.90),
     "bright": (0.75, 0.95),
@@ -147,7 +147,7 @@ PCCS_TONES: dict[str, tuple[float, float]] = {
 def tone_on_tone_palette(
     base_hue: float, tones: Sequence[str] = tuple(PCCS_TONES)
 ) -> list[tuple[int, int, int]]:
-    """base_hue を固定し、PCCSのトーンを変えた配色パレット(トーンオントーン)。
+    """base_hue を固定し、PCCS のトーンを変えた配色パレット(トーンオントーン)。
 
     色相をそろえたまま彩度・明度だけを変化させるため、統一感の
     ある濃淡・調子のバリエーションになる。
@@ -160,7 +160,7 @@ def tone_on_tone_palette(
 def tone_in_tone_palette(
     tone: str, hues: Sequence[float]
 ) -> list[tuple[int, int, int]]:
-    """PCCSのトーン(彩度・明度)を固定し、色相を変えた配色パレット
+    """PCCS のトーン(彩度・明度)を固定し、色相を変えた配色パレット
     (トーンイントーン)。
 
     色相はばらばらでも、彩度・明度の組み合わせ(トーン)がそろって
@@ -190,7 +190,7 @@ def render_grid(
 ) -> Image.Image:
     """パレットを指定した列数のグリッドとして描画したスウォッチ画像を返す。
 
-    PCCSのトーン一覧のように、行と列に意味がある配色を並べる用途を
+    PCCS のトーン一覧のように、行と列に意味がある配色を並べる用途を
     想定している。
     """
     rows: int = -(-len(palette) // columns)  # 切り上げ除算
@@ -210,7 +210,7 @@ def _stack_vertically(
     gap: int = 8,
     background: tuple[int, int, int] = (255, 255, 255),
 ) -> Image.Image:
-    """複数の画像を、左端をそろえて縦に並べた1枚の画像にまとめる。"""
+    """複数の画像を、左端をそろえて縦に並べた 1 枚の画像にまとめる。"""
     max_width: int = max(image.width for image in images)
     total_height: int = (
         sum(image.height for image in images) + gap * (len(images) - 1)
@@ -258,7 +258,7 @@ def hsb_gradient(
 def render_gradient(gradient: np.ndarray, height: int = 80) -> Image.Image:
     """(steps, 3) のグラデーション配列を横方向の帯画像として描画する。"""
     band: np.ndarray = np.tile(gradient[np.newaxis, :, :], (height, 1, 1))
-    return Image.fromarray(band, mode="RGB")
+    return Image.fromarray(band)
 
 
 def extract_palette(

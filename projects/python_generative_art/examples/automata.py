@@ -2,9 +2,9 @@
 
 各セルが「状態」を持ち、次の世代の状態が自身と近傍セルの現在の状態
 だけから決まる、というごく単純な規則を繰り返し適用するだけで、
-1次元では複雑な模様が、2次元では生き物のように動き回るパターンが
-生まれる。NumPyでは、格子全体をずらして重ね合わせる ``np.roll`` を
-使うことで、セルごとのPythonループなしに1世代分の更新を一括計算
+1 次元では複雑な模様が、2 次元では生き物のように動き回るパターンが
+生まれる。NumPy では、格子全体をずらして重ね合わせる ``np.roll`` を
+使うことで、セルごとの Python ループなしに 1 世代分の更新を一括計算
 できる。
 """
 
@@ -13,12 +13,12 @@ from PIL import Image
 
 
 def elementary_ca(rule: int, width: int, steps: int) -> np.ndarray:
-    """Wolframの初等セルオートマトンを width幅×steps世代分計算する。
+    """Wolfram の初等セルオートマトンを width 幅×steps 世代分計算する。
 
-    各セルの次の状態は、自身と両隣の3セル(左・中央・右、8通りの
+    各セルの次の状態は、自身と両隣の 3 セル(左・中央・右、8 通りの
     近傍パターン)から、``rule`` 番号(0-255)のビットで決まる。戻り値は
     形状 ``(steps, width)`` のブール配列で、行が世代、列が空間位置を
-    表す。初期状態は中央の1セルだけを1にしたものを使う。
+    表す。初期状態は中央の 1 セルだけを 1 にしたものを使う。
     """
     rule_bits: np.ndarray = np.array(
         [(rule >> i) & 1 for i in range(8)], dtype=np.uint8
@@ -41,7 +41,7 @@ def render_grid(
     on_color: tuple[int, int, int] = (30, 30, 30),
     off_color: tuple[int, int, int] = (255, 255, 255),
 ) -> Image.Image:
-    """ブール配列を、状態に応じて2色に塗り分けた画像として描画する。"""
+    """ブール配列を、状態に応じて 2 色に塗り分けた画像として描画する。"""
     pixels: np.ndarray = np.where(
         grid[..., np.newaxis], on_color, off_color
     )
@@ -49,12 +49,12 @@ def render_grid(
 
 
 def life_step(grid: np.ndarray) -> np.ndarray:
-    """Conwayのライフゲームを1世代分進める(周期境界)。
+    """Conway のライフゲームを 1 世代分進める(周期境界)。
 
-    生存条件は「周囲8マスの生存数がちょうど3なら誕生」
-    「2または3なら生存を維持」で、それ以外は死滅する。周囲8方向への
-    ずらし・加算は固定回数のPythonループだが、その中身は格子全体への
-    NumPy演算なので、セル数が増えてもループ回数自体は変わらない。
+    生存条件は「周囲 8 マスの生存数がちょうど 3 なら誕生」
+    「2 または 3 なら生存を維持」で、それ以外は死滅する。周囲 8 方向への
+    ずらし・加算は固定回数の Python ループだが、その中身は格子全体への
+    NumPy 演算なので、セル数が増えてもループ回数自体は変わらない。
     """
     neighbor_count: np.ndarray = np.zeros(grid.shape, dtype=np.int64)
     for dy in (-1, 0, 1):
@@ -94,7 +94,7 @@ def render_life_trail(
     fade: float = 0.90,
 ) -> Image.Image:
     """各世代を指数的に減衰させながら重ね合わせ、セルが動き回った
-    軌跡を1枚の静止画として可視化する。
+    軌跡を 1 枚の静止画として可視化する。
 
     直近の世代ほど濃く、古い世代ほど薄く残るため、静止画のまま
     「どこがよく動いていたか」という時間的な情報を表現できる。
@@ -120,13 +120,13 @@ def render_life_trail(
 
 
 def brians_brain_step(grid: np.ndarray) -> np.ndarray:
-    """Brian's Brainを1世代分進める(周期境界)。
+    """Brian's Brain を 1 世代分進める(周期境界)。
 
-    各セルは 死(0)・発火(1)・消えかけ(2) の3状態を持つ。死んでいる
-    セルは、周囲8マスにちょうど2つ発火セルがあれば新たに発火する。
+    各セルは 死(0)・発火(1)・消えかけ(2) の 3 状態を持つ。死んでいる
+    セルは、周囲 8 マスにちょうど 2 つ発火セルがあれば新たに発火する。
     発火セルは近傍によらず必ず消えかけに移り、消えかけのセルは
     近傍によらず必ず死に戻る。ライフゲームと違って「生存」という
-    状態がなく、発火したセルは1世代後には必ず消えるため、模様は
+    状態がなく、発火したセルは 1 世代後には必ず消えるため、模様は
     決して静止せず走り続ける。
     """
     firing: np.ndarray = grid == 1
@@ -147,7 +147,7 @@ def brians_brain_step(grid: np.ndarray) -> np.ndarray:
 
 
 def simulate_brain(grid: np.ndarray, num_steps: int) -> np.ndarray:
-    """初期状態 ``grid`` から num_steps 世代分のBrian's Brain履歴を返す。"""
+    """初期状態 ``grid`` から num_steps 世代分の Brian's Brain 履歴を返す。"""
     history: np.ndarray = np.empty(
         (num_steps,) + grid.shape, dtype=grid.dtype
     )
@@ -164,7 +164,7 @@ def render_brain(
     dying_color: tuple[int, int, int] = (90, 60, 120),
     off_color: tuple[int, int, int] = (20, 20, 30),
 ) -> Image.Image:
-    """Brian's Brainの3状態(死・発火・消えかけ)を3色で塗り分けて描画する。"""
+    """Brian's Brain の 3 状態(死・発火・消えかけ)を 3 色で塗り分けて描画する。"""
     pixels: np.ndarray = np.full(
         grid.shape + (3,), off_color, dtype=np.uint8
     )
@@ -176,19 +176,19 @@ def render_brain(
 def langtons_ant(grid_size: int, steps: int) -> np.ndarray:
     """ラングトンの蟻を steps 歩シミュレートし、最終的な盤面を返す。
 
-    盤面は 白(0)/黒(1) の2状態。蟻は現在いるマスの色に応じて
-    「白マスなら右に90度回頭し、マスを黒く塗ってから前進」
-    「黒マスなら左に90度回頭し、マスを白く塗ってから前進」を繰り返す。
+    盤面は 白(0)/黒(1) の 2 状態。蟻は現在いるマスの色に応じて
+    「白マスなら右に 90 度回頭し、マスを黒く塗ってから前進」
+    「黒マスなら左に 90 度回頭し、マスを白く塗ってから前進」を繰り返す。
     各ステップの結果が直前の盤面と蟻の位置・向きの両方に依存する
-    逐次処理のため、ライフゲームのように盤面全体をNumPy演算だけで
-    一括更新することはできない。約1万歩を過ぎたあたりから、それまでの
+    逐次処理のため、ライフゲームのように盤面全体を NumPy 演算だけで
+    一括更新することはできない。約 1 万歩を過ぎたあたりから、それまでの
     無秩序な軌跡が一転して斜めに伸び続ける規則的な「ハイウェイ」模様に
     落ち着くことが知られている。
     """
     grid: np.ndarray = np.zeros((grid_size, grid_size), dtype=np.uint8)
     y, x = grid_size // 2, grid_size // 2
 
-    # heading 0-3 が、上・右・下・左の順に90度ずつ回頭した向きに対応する。
+    # heading 0-3 が、上・右・下・左の順に 90 度ずつ回頭した向きに対応する。
     directions: np.ndarray = np.array([(-1, 0), (0, 1), (1, 0), (0, -1)])
     heading: int = 0
 
@@ -207,13 +207,13 @@ def langtons_ant(grid_size: int, steps: int) -> np.ndarray:
 
 
 def bml_traffic_step(grid: np.ndarray, horizontal: bool) -> np.ndarray:
-    """BML交通モデルを1半ステップ分進める(周期境界)。
+    """BML 交通モデルを 1 半ステップ分進める(周期境界)。
 
-    盤面は 空(0)・右に進む赤い車(1)・下に進む青い車(2) の3状態。
+    盤面は 空(0)・右に進む赤い車(1)・下に進む青い車(2) の 3 状態。
     ``horizontal=True`` の半ステップでは赤い車だけが、``False`` の
-    半ステップでは青い車だけが、進行方向のマスが空いていれば1マス
-    前進する。同じ半ステップで動く車は全員が同じ方向へ1マスだけ
-    ずれるので行き先が重なることはなく、「1マス先が空いているか」を
+    半ステップでは青い車だけが、進行方向のマスが空いていれば 1 マス
+    前進する。同じ半ステップで動く車は全員が同じ方向へ 1 マスだけ
+    ずれるので行き先が重なることはなく、「1 マス先が空いているか」を
     ``np.roll`` で判定するだけで全車を同時に動かせる。
     """
     axis: int = 1 if horizontal else 0
@@ -231,7 +231,7 @@ def bml_traffic_step(grid: np.ndarray, horizontal: bool) -> np.ndarray:
 def simulate_bml_traffic(
     grid_size: int, density: float, half_steps: int, seed: int = 0
 ) -> np.ndarray:
-    """BML交通モデルを half_steps 半ステップ分進めた最終盤面を返す。
+    """BML 交通モデルを half_steps 半ステップ分進めた最終盤面を返す。
 
     赤(右向き)・青(下向き)の車を、それぞれ全体密度 ``density`` の
     半分ずつランダムな位置に配置してから、赤の半ステップと青の
@@ -259,7 +259,7 @@ def render_traffic(
     blue_color: tuple[int, int, int] = (60, 90, 200),
     empty_color: tuple[int, int, int] = (255, 255, 255),
 ) -> Image.Image:
-    """BML交通モデルの3状態(空・赤い車・青い車)を3色で塗り分けて描画する。"""
+    """BML 交通モデルの 3 状態(空・赤い車・青い車)を 3 色で塗り分けて描画する。"""
     pixels: np.ndarray = np.full(
         grid.shape + (3,), empty_color, dtype=np.uint8
     )

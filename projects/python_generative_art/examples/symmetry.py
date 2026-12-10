@@ -28,7 +28,7 @@ def kaleidoscope_remap(
     """ソース画像を万華鏡状に読み替えた画像を返す。
 
     出力画像の各画素について、``center`` からの角度 theta と距離 r を
-    求める。theta を扇形1枚分の角度 ``wedge = 2*pi/segments`` で割った
+    求める。theta を扇形 1 枚分の角度 ``wedge = 2*pi/segments`` で割った
     余り ``a`` (``[0, wedge)``) が、ソース画像から読み出す横方向の
     位置に対応する。``mirror=True`` のときは ``a`` をさらに
     ``wedge/2`` を頂点とした三角波に折り返す

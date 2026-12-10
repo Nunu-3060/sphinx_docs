@@ -1,7 +1,7 @@
 """符号付き距離関数 (SDF: Signed Distance Function) による形状表現。
 
 各図形を「その点から図形の境界までの符号付き距離」を返す関数として
-定義する。内側では負、外側では正、境界でちょうど0になるようにする
+定義する。内側では負、外側では正、境界でちょうど 0 になるようにする
 のが約束事で、この符号だけで内外判定ができる。複数の図形は距離値
 どうしの min/max といった単純な演算で合成でき、距離場そのものを
 可視化すれば、境界のアンチエイリアスや等高線表現も自然に扱える。
@@ -59,13 +59,13 @@ def sdf_segment(
 
 
 def union(d1: np.ndarray, d2: np.ndarray) -> np.ndarray:
-    """2つの図形の和集合(どちらかの内側なら内側)。"""
+    """2 つの図形の和集合(どちらかの内側なら内側)。"""
     result: np.ndarray = np.minimum(d1, d2)
     return result
 
 
 def intersection(d1: np.ndarray, d2: np.ndarray) -> np.ndarray:
-    """2つの図形の積集合(両方の内側なら内側)。"""
+    """2 つの図形の積集合(両方の内側なら内側)。"""
     result: np.ndarray = np.maximum(d1, d2)
     return result
 
@@ -84,7 +84,7 @@ def smooth_union(d1: np.ndarray, d2: np.ndarray, k: float) -> np.ndarray:
 
 
 def _smoothstep(edge0: float, edge1: float, x: np.ndarray) -> np.ndarray:
-    """``x`` が ``edge0`` から ``edge1`` へ進むにつれ、0から1へなめらかに変化する値。"""
+    """``x`` が ``edge0`` から ``edge1`` へ進むにつれ、0 から 1 へなめらかに変化する値。"""
     t: np.ndarray = np.clip((x - edge0) / (edge1 - edge0), 0.0, 1.0)
     result: np.ndarray = t * t * (3.0 - 2.0 * t)
     return result
@@ -156,10 +156,10 @@ def main() -> None:
     warp_x: np.ndarray = xs + warp_strength * fbm2d(
         xs * scale, ys * scale, perm, octaves=4
     )
-    # x方向と同じ座標のまま perm を再利用すると2軸の歪みが強く相関
+    # x 方向と同じ座標のまま perm を再利用すると 2 軸の歪みが強く相関
     # してしまうため、適当に離れた座標オフセット (5.2, 1.3) を加えて
     # 評価し、実質的に無相関な別のノイズ場として扱う
-    # (noise章の domain_warp2d と同じ考え方)。
+    # (noise 章の domain_warp2d と同じ考え方)。
     warp_y: np.ndarray = ys + warp_strength * fbm2d(
         xs * scale + 5.2, ys * scale + 1.3, perm, octaves=4
     )

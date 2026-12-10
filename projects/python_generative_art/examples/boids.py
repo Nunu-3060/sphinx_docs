@@ -1,10 +1,10 @@
 """Craig Reynolds の Boids モデルによる群れシミュレーション。
 
-分離 (separation)・整列 (alignment)・結合 (cohesion) という3つの単純な
+分離 (separation)・整列 (alignment)・結合 (cohesion) という 3 つの単純な
 ルールをすべての個体に同時適用するだけで、群れ全体としては魚群や
 鳥群のように見える複雑な動きが創発する。
 
-N体すべての組み合わせを Python の入れ子ループで処理すると N が
+N 体すべての組み合わせを Python の入れ子ループで処理すると N が
 増えたときに極端に遅くなるため、この実装では各個体間の距離や
 速度差を ``(N, N, 2)`` 配列にまとめてブロードキャストで一括計算する。
 """
@@ -16,7 +16,7 @@ def _pairwise_delta(positions: np.ndarray) -> np.ndarray:
     """全個体間の位置の差 ``positions[i] - positions[j]`` を返す。
 
     shape ``(N, 2)`` から shape ``(N, N, 2)`` を作る。
-    ``delta[i, j]`` は「個体jから見た個体iの相対位置」。
+    ``delta[i, j]`` は「個体 j から見た個体 i の相対位置」。
     """
     result: np.ndarray = positions[:, None, :] - positions[None, :, :]
     return result
@@ -32,7 +32,7 @@ def compute_accelerations(
     cohesion_weight: float = 1.0,
     max_force: float = 0.5,
 ) -> np.ndarray:
-    """分離・整列・結合の3ルールを合成した加速度を、全個体分まとめて返す。
+    """分離・整列・結合の 3 ルールを合成した加速度を、全個体分まとめて返す。
 
     ``positions`` ・``velocities`` はともに shape ``(N, 2)``。
     戻り値も同じ shape の加速度配列。
@@ -94,7 +94,7 @@ def step(
     max_speed: float = 4.0,
     **rule_kwargs: float,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """1ステップ分シミュレーションを進め、更新後の位置・速度を返す。
+    """1 ステップ分シミュレーションを進め、更新後の位置・速度を返す。
 
     空間はトーラス状（画面端でループする）とし、境界回避ルールを
     別途用意しなくても群れが画面内に留まり続けるようにしている。

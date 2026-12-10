@@ -1,6 +1,6 @@
 """補間とイージング関数。
 
-2つの値の間を ``t`` (0〜1) で補間するとき、``t`` をそのまま使えば
+2 つの値の間を ``t`` (0〜1) で補間するとき、``t`` をそのまま使えば
 一定の速さで変化する線形補間になる。``t`` をいったん「イージング関数」
 に通してから補間すると、始まりや終わりをゆっくりにしたり、途中を
 急にしたりと、変化の緩急を自由に設計できる。アニメーションでよく
@@ -38,13 +38,13 @@ def ease_out_cubic(t: np.ndarray) -> np.ndarray:
 
 
 def smoothstep(t: np.ndarray) -> np.ndarray:
-    """3次のエルミート補間。両端で1階微分が0になる。"""
+    """3 次のエルミート補間。両端で 1 階微分が 0 になる。"""
     result: np.ndarray = t * t * (3.0 - 2.0 * t)
     return result
 
 
 def smootherstep(t: np.ndarray) -> np.ndarray:
-    """5次の補間。両端で1階・2階微分がともに0になる。
+    """5 次の補間。両端で 1 階・2 階微分がともに 0 になる。
 
     パーリンノイズの fade 関数と同じ式である。
     """
@@ -100,7 +100,7 @@ def render_eased_gradient(
     width: int = 800,
     band_height: int = 40,
 ) -> Image.Image:
-    """同じ2色の間を、イージング関数ごとに補間したグラデーションを縦に並べる。"""
+    """同じ 2 色の間を、イージング関数ごとに補間したグラデーションを縦に並べる。"""
     t: np.ndarray = np.linspace(0.0, 1.0, width)
     start: np.ndarray = np.array(start_color, dtype=float)
     end: np.ndarray = np.array(end_color, dtype=float)

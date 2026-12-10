@@ -48,7 +48,7 @@ def draw_l_system(
     background: tuple[int, int, int] = (255, 255, 255),
     draw_chars: str = "FG",
 ) -> Image.Image:
-    """L-systemの文字列をタートルグラフィックスとして解釈し描画する。
+    """L-system の文字列をタートルグラフィックスとして解釈し描画する。
 
     ``draw_chars`` に含まれる文字が現れるたびに、現在の向きへ
     ``step`` だけ前進しながら線を引く。既定の ``"FG"`` は専用の
@@ -100,7 +100,7 @@ def main() -> None:
     plant_image.save("l_system_tree.png")
 
     # コッホ雪片: 正三角形を初期形とし、各辺をコッホ曲線の生成規則
-    # F -> F+F--F+F (角度60度) で置き換える。
+    # F -> F+F--F+F (角度 60 度) で置き換える。
     koch_rules: dict[str, str] = {"F": "F+F--F+F"}
     koch_str: str = generate("F--F--F", koch_rules, iterations=4)
     koch_image: Image.Image = draw_l_system(
@@ -116,8 +116,8 @@ def main() -> None:
 
     # ペンローズタイル: 専用の終端記号を使わず、非終端記号 M/N/O/P
     # 自体を前進の合図として使う流儀の規則。A は使い切りの前進命令
-    # で、次の世代では空文字列に置き換わって消える。角度36度は
-    # 5回対称に対応する。
+    # で、次の世代では空文字列に置き換わって消える。角度 36 度は
+    # 5 回対称に対応する。
     penrose_rules: dict[str, str] = {
         "M": "OA++PA----NA[-OA----MA]++",
         "N": "+OA--PA[---MA--NA]+",

@@ -37,7 +37,7 @@ def logarithmic_spiral_points(
 
 
 def golden_spiral_b(quarter_turn_growth: float = GOLDEN_RATIO) -> float:
-    """4分の1回転ごとに ``quarter_turn_growth`` 倍に広がる螺旋の
+    """4 分の 1 回転ごとに ``quarter_turn_growth`` 倍に広がる螺旋の
     成長率 ``b`` を返す(既定では黄金比を使う、いわゆる黄金螺旋)。
     """
     return math.log(quarter_turn_growth) / (math.pi / 2.0)
@@ -66,7 +66,7 @@ def hyperbolic_spiral_points(
 ) -> np.ndarray:
     """双曲螺旋 :math:`r = a/\\theta` 上の点列を返す。
 
-    ``theta`` が0に近づくほど ``r`` が発散してしまうため、
+    ``theta`` が 0 に近づくほど ``r`` が発散してしまうため、
     ``theta_min`` より内側は評価しない。外側にいくほど巻きが緩く
     なり、ある直線（漸近線）に近づいていく点が対数螺旋とは対照的
     である。
@@ -86,7 +86,7 @@ def rose_curve_points(
     """バラ曲線 :math:`r = \\cos(k\\theta)` 上の点列を返す。
 
     ``k`` が既約分数 ``n/d`` のとき、花びらの数は ``n`` が奇数なら
-    ``n`` 枚、偶数なら ``2n`` 枚になる。1周だけでは曲線が閉じない
+    ``n`` 枚、偶数なら ``2n`` 枚になる。1 周だけでは曲線が閉じない
     場合があるため、分母 ``d`` の分だけ ``theta`` を多く動かす。
     """
     fraction: Fraction = Fraction(k).limit_denominator(64)
@@ -119,11 +119,11 @@ def superformula_points(
            + \\left|\\frac{\\sin(m\\theta/4)}{b}\\right|^{n_3}
        \\right)^{-1/n_1}
 
-    バラ曲線が :math:`r=\\cos(k\\theta)` という1つの式で花びらの数だけを
+    バラ曲線が :math:`r=\\cos(k\\theta)` という 1 つの式で花びらの数だけを
     操作したのに対し、スーパーフォーミュラは指数 :math:`n_1, n_2, n_3`
-    と対称性の次数 :math:`m` という4つのパラメータを持つことで、
+    と対称性の次数 :math:`m` という 4 つのパラメーターを持つことで、
     円・多角形・星形・歯車状・花びら状など、質的に全く異なる輪郭を
-    同じ式から作り分けられる。指数が全て2で :math:`m=4` なら円に、
+    同じ式から作り分けられる。指数が全て 2 で :math:`m=4` なら円に、
     指数を大きくすると角の尖った超楕円（squircle）に近づく。
     """
     theta: np.ndarray = np.linspace(0.0, 2.0 * math.pi, num_points)
