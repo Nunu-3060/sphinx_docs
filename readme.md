@@ -1,11 +1,11 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、119 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、122 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
 | [計算機科学](#computer_science) | 11 | <https://nunu-3060.github.io/sphinx_docs_computer_science/> |
-| [数学・シミュレーション](#mathematics) | 18 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
+| [科学・数学・シミュレーション](#mathematics) | 21 | <https://nunu-3060.github.io/sphinx_docs_mathematics/> |
 | [プログラミング](#programming) | 13 | <https://nunu-3060.github.io/sphinx_docs_programming/> |
 | [ソフトウェア開発](#software_development) | 14 | <https://nunu-3060.github.io/sphinx_docs_software_development/> |
 | [AI](#artificial_intelligence) | 3 | <https://nunu-3060.github.io/sphinx_docs_artificial_intelligence/> |
@@ -37,12 +37,14 @@
 
 <a id="mathematics"></a>
 
-## 数学・シミュレーション
+## 科学・数学・シミュレーション
 
-数学と、数理モデルを実装して確かめるシミュレーション
+科学・数学・物理の全体像と各分野、数理モデルを実装して確かめるシミュレーション
 
 | タイトル | フォルダー |
 | --- | --- |
+| 科学入門 | [projects/science_introduction](projects/science_introduction) |
+| 数学入門 | [projects/mathematics_introduction](projects/mathematics_introduction) |
 | 論理・集合入門 | [projects/mathematics_sets_and_logic_introduction](projects/mathematics_sets_and_logic_introduction) |
 | 解析学入門 | [projects/mathematics_analysis_introduction](projects/mathematics_analysis_introduction) |
 | 線形代数入門 | [projects/mathematics_linear_algebra_introduction](projects/mathematics_linear_algebra_introduction) |
@@ -54,6 +56,7 @@
 | 確率論・離散数学入門 | [projects/mathematics_probability_discrete_introduction](projects/mathematics_probability_discrete_introduction) |
 | Python による統計入門 | [projects/python_introduction_statistics](projects/python_introduction_statistics) |
 | 数値解析入門 | [projects/numerical_analysis_introduction](projects/numerical_analysis_introduction) |
+| 物理入門 | [projects/physics_introduction](projects/physics_introduction) |
 | フラクタル・カオス・力学系入門 | [projects/fractals_chaos_dynamical_systems_introduction](projects/fractals_chaos_dynamical_systems_introduction) |
 | セル・オートマトンの理論と歴史 | [projects/cellular_automata_theory_and_history](projects/cellular_automata_theory_and_history) |
 | Python によるライフゲームの実装 | [projects/python_simulation_lifegame](projects/python_simulation_lifegame) |
