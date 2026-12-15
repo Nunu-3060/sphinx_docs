@@ -1,6 +1,6 @@
 # Sphinx プロジェクト一覧
 
-10 グループ、122 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
+10 グループ、123 件の文書がある。グループの分類は tools/categories.toml に、公開用の出力先は sphinx_docs_<グループ>/docs にある。
 
 | グループ | 件数 | 公開先 URL |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | [グラフィックス・アート](#graphics_and_art) | 15 | <https://nunu-3060.github.io/sphinx_docs_graphics_and_art/> |
 | [ゲーム制作](#game_creation) | 15 | <https://nunu-3060.github.io/sphinx_docs_game_creation/> |
 | [技術者の仕事](#engineering_career) | 9 | <https://nunu-3060.github.io/sphinx_docs_engineering_career/> |
-| [暮らし](#life) | 12 | <https://nunu-3060.github.io/sphinx_docs_life/> |
+| [暮らし・教養](#life) | 13 | <https://nunu-3060.github.io/sphinx_docs_life/> |
 | [嗜好品](#food_and_drink) | 9 | <https://nunu-3060.github.io/sphinx_docs_food_and_drink/> |
 
 <a id="computer_science"></a>
@@ -190,9 +190,9 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 
 <a id="life"></a>
 
-## 暮らし
+## 暮らし・教養
 
-健康・家事・お金・手続き・旅行・自転車
+健康・家事・お金・手続き・旅行・自転車、格言・ことわざ
 
 | タイトル | フォルダー |
 | --- | --- |
@@ -208,6 +208,7 @@ CG・シェーダー、クリエイティブコーディング、デザイン・
 | ランドナー入門 | [projects/bicycle_randonneur_introduction](projects/bicycle_randonneur_introduction) |
 | 東京名所案内 | [projects/city_guide_tokyo](projects/city_guide_tokyo) |
 | 茨城名所案内 | [projects/city_guide_ibaraki](projects/city_guide_ibaraki) |
+| 古今東西格言・ことわざ集 | [projects/maxim](projects/maxim) |
 
 <a id="food_and_drink"></a>
 
